@@ -20,7 +20,7 @@
   <div class="card mission"><div class="kicker">So läuft der Lerncheck</div>
     <p>Du bekommst <b>10 Fragen</b> und hast <b>15 Minuten</b>. Jede Person hat andere Fragen in anderer Reihenfolge.</p>
     <p>Bleib auf dieser Seite. Wenn du die Seite verlässt (andere App, Suche, KI), wird das gezählt.</p>
-    <p>Am Ende bekommst du einen <b>Code</b>. Den gibst du mit deinem Namen bei IServ ab. Dein Ergebnis siehst du, wenn deine Lehrkraft ausgewertet hat.</p></div>
+    <p>Am Ende bekommst du einen <b>Code</b>. Den gibst du in der IServ-Aufgabe „Lerncheck-Codes Hygiene (NaSch13)“ ab. Die Seite zeigt dir danach Schritt für Schritt, wie das geht.</p><p>Dein Ergebnis siehst du, wenn deine Lehrkraft ausgewertet hat.</p></div>
   <div class="card">
     <label class="f" for="name">Vor- und Nachname</label><input type="text" id="name" autocomplete="name">
     <label class="f" for="klasse">Klasse</label><input type="text" id="klasse">
@@ -36,12 +36,26 @@
   <div class="btns"><button class="btn green" id="submit-btn" type="button">Abgeben</button></div>
 </section>
 <section data-view="done" hidden>
-  <div class="card done"><div class="kicker">Abgegeben</div>
-    <p>Gib <b>Name und Code</b> bei IServ ab (Aufgabe „Lerncheck“):</p>
+  <div class="card done"><div class="kicker">Geschafft – jetzt abgeben</div>
+    <p>Dein Lerncheck ist fertig. Damit er zählt, musst du deinen <b>Code bei IServ abgeben</b>. Das dauert 1 Minute.</p>
     <p id="code-name" class="muted"></p>
     <div class="bigcode" id="code"></div>
-    <div class="btns"><button class="btn" id="copy" type="button">📋 Name und Code kopieren</button></div>
-    <p class="muted" style="font-size:.85rem">Mach zur Sicherheit ein Foto vom Code.</p></div>
+  </div>
+  <div class="card steps">
+    <div class="kicker">So gibst du ab – Schritt für Schritt</div>
+    <div class="step"><div class="num">1</div><div><b>Code kopieren.</b> Tippe auf den blauen Knopf. Dein Name und dein Code sind jetzt kopiert.
+      <button class="btn blue big" id="copy" type="button" style="margin-top:.5rem">📋 Name und Code kopieren</button>
+      <small class="muted">Klappt nicht? Mach ein Foto vom Code und schreib ihn später ab.</small></div></div>
+    <div class="step"><div class="num">2</div><div><b>IServ-Aufgabe öffnen.</b> Tippe auf den Knopf. Wenn IServ fragt: mit deinem Schulkonto anmelden.
+      <a class="btn big" id="iserv-link" href="https://bbs2wob.de/iserv/exercise/show/10986" target="_blank" rel="noopener" style="margin-top:.5rem">➜ IServ-Aufgabe „Lerncheck-Codes Hygiene (NaSch13)“ öffnen</a>
+      <small class="muted">Oder selbst: IServ-App → <b>Aufgaben</b> → „Lerncheck-Codes Hygiene (NaSch13)“.</small></div></div>
+    <div class="step"><div class="num">3</div><div><b>Code einfügen.</b> Scrolle nach unten zu <b>„Abgabe“</b>. Tippe lange in das Textfeld und wähle <b>„Einfügen“</b>.
+      <div class="phone" aria-hidden="true"><div class="bar">IServ · Aufgaben</div><div class="box"><b>Abgabe</b><div class="field hl">Mia Muster · HYG-8Y4G-4G8B-…</div><span class="pop">Einfügen</span></div></div></div></div>
+    <div class="step"><div class="num">4</div><div><b>Abgeben.</b> Tippe auf <b>„Abgeben“</b> und bestätige. Fertig ist es erst, wenn IServ die Abgabe anzeigt.
+      <div class="phone" aria-hidden="true"><div class="bar">IServ · Aufgaben</div><div class="box"><b>Abgabe</b><div class="field">Mia Muster · HYG-8Y4G-4G8B-…</div><span class="pbtn hl">Abgeben</span></div></div>
+      <small class="muted">Die Bilder sind vereinfacht. Bei dir sieht IServ ähnlich aus.</small></div></div>
+    <div class="step"><div class="num">✓</div><div><b>Kontrolle:</b> Zeig deiner Lehrkraft kurz den Bildschirm mit „abgegeben“.</div></div>
+  </div>
 </section>
 <div class="card no-print" style="margin-top:22px"><div class="kicker">Rückmeldung ansehen</div>
   <p>Hast du von deiner Lehrkraft einen Rückmeldecode bekommen? Tippe ihn hier ein.</p>

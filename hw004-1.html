@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW0-04 · Scrum-Start · Schätzen und Burndown-Chart · NaSch13</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body data-sheet="hw004-1">
+<div class="wrap">
+<header class="top">
+  <img src="assets/logo-schule.png" alt="BBS II Wolfsburg Berufsbildende Schulen">
+  <div class="mid"><span class="code">HW0-04 · Scrum-Start</span><div class="muted" style="font-size:.8rem;margin-top:.25rem">BFS Hauswirtschaft</div></div>
+  <img class="nasch" src="assets/logo-nasch13.png" alt="Nachhaltige Schülerfirma 13 der BBS II Wolfsburg">
+</header>
+<div class="hero">
+  <div class="meta"><span class="tag">LF 0 · Scrum-Start</span><span class="tag green">Scrum-Start 4 von 5</span></div>
+  <h1>Schätzen und Burndown-Chart</h1>
+  <div class="print-only">Name: ______________________________ Klasse: ________ Datum: __________</div>
+</div>
+
+<div class="card mission">
+  <div class="kicker">Deine Mission <button class="speak no-print" type="button">🔊 Vorlesen</button></div>
+  <p>Die Geschäftsführung fragt: <b>„Schaffen wir die Waffeln bis Freitag?“</b> Raten hilft nicht. Du schätzt, wie viel Arbeit jede Aufgabe ist, und zeichnest jeden Tag, wie viel noch übrig ist. Das ist ein <b>Burndown-Chart</b>.</p>
+</div>
+
+<div class="card goal">
+  <div class="kicker">Dein Ziel heute</div>
+  <p>Am Ende kannst du Aufgaben mit Punkten schätzen und einen Burndown-Chart zeichnen und lesen.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">1</span> Schätzen mit Punkten</h2>
+  <p>Beim <b>Scrum Poker</b> gibt es nur diese Zahlen: <b>1 · 3 · 5 · 8 · 13 · 21 · 100</b>. Kleine Zahl = wenig Arbeit. 100 heißt: zu groß, teilen!</p>
+  <p><span class="verb">Schätze</span> deine 5 Waffel-Aufgaben aus Scrum-Start 2.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Aufgabe</th><th>Punkte</th></tr>
+    <tr><td><input type="text" data-k="t1" placeholder="Aufgabe 1"></td><td><select data-k="p1" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t2" placeholder="Aufgabe 2"></td><td><select data-k="p2" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t3" placeholder="Aufgabe 3"></td><td><select data-k="p3" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t4" placeholder="Aufgabe 4"></td><td><select data-k="p4" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><td><input type="text" data-k="t5" placeholder="Aufgabe 5"></td><td><select data-k="p5" class="pp"><option></option><option>1</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option><option>100</option></select></td></tr>
+    <tr><th>Summe</th><th><span id="psum">0</span> Punkte</th></tr>
+  </table></div>
+  <label class="f">Welche Aufgabe hast du am höchsten geschätzt? Warum?</label>
+  <textarea data-k="p_why"></textarea>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span> Einen Burndown-Chart lesen</h2>
+  <p>So sieht der Chart von Team „Waffelwerk“ aus. Die <b>gestrichelte Linie</b> ist der Plan (Ideallinie). Die <b>blaue Linie</b> zeigt, wie viele Punkte am Ende jedes Tages noch übrig waren.</p>
+  <svg class="chart" viewBox="0 0 350 200" role="img" aria-label="Beispiel-Burndown">
+    <g stroke="#e3e6ec">
+      <line x1="40" y1="20" x2="330" y2="20"/><line x1="40" y1="60" x2="330" y2="60"/><line x1="40" y1="100" x2="330" y2="100"/><line x1="40" y1="140" x2="330" y2="140"/><line x1="40" y1="180" x2="330" y2="180"/>
+    </g>
+    <g text-anchor="end"><text x="34" y="24">20</text><text x="34" y="64">15</text><text x="34" y="104">10</text><text x="34" y="144">5</text><text x="34" y="184">0</text></g>
+    <g text-anchor="middle"><text x="40" y="197">Start</text><text x="98" y="197">Mo</text><text x="156" y="197">Di</text><text x="214" y="197">Mi</text><text x="272" y="197">Do</text><text x="330" y="197">Fr</text></g>
+    <line x1="40" y1="20" x2="330" y2="180" stroke="#5b6270" stroke-dasharray="5 4" stroke-width="2"/>
+    <polyline fill="none" stroke="#3563c9" stroke-width="3" points="40,20 98,36 156,52 214,52 272,100 330,148"/>
+    <g fill="#3563c9"><circle cx="40" cy="20" r="4"/><circle cx="98" cy="36" r="4"/><circle cx="156" cy="52" r="4"/><circle cx="214" cy="52" r="4"/><circle cx="272" cy="100" r="4"/><circle cx="330" cy="148" r="4"/></g>
+  </svg>
+  <label class="f">Wie viele Punkte hatte das Team am Anfang?</label><input type="text" inputmode="numeric" data-k="r1">
+  <label class="f">An welchem Tag hat das Team nichts geschafft? Woran siehst du das?</label><input type="text" data-k="r2">
+  <label class="f">Ist das Team am Freitag fertig? Begründe mit dem Chart.</label><textarea data-k="r3"></textarea>
+</div>
+
+<div class="card proof">
+  <h2><span class="n">3</span> Mein eigener Burndown-Chart</h2>
+  <p><span class="verb">Trage</span> oben die Summe deiner Punkte ein. <span class="verb">Trage</span> jeden Tag ein, wie viele Punkte <b>noch übrig</b> sind. Der Chart zeichnet sich selbst.</p>
+  <div class="bd-grid" data-burndown>
+    <div><label>Start</label><input type="number" inputmode="numeric" data-k="bd0" data-bd="0"></div>
+    <div><label>Tag 1</label><input type="number" inputmode="numeric" data-k="bd1" data-bd="1"></div>
+    <div><label>Tag 2</label><input type="number" inputmode="numeric" data-k="bd2" data-bd="2"></div>
+    <div><label>Tag 3</label><input type="number" inputmode="numeric" data-k="bd3" data-bd="3"></div>
+    <div><label>Tag 4</label><input type="number" inputmode="numeric" data-k="bd4" data-bd="4"></div>
+    <div><label>Tag 5</label><input type="number" inputmode="numeric" data-k="bd5" data-bd="5"></div>
+  </div>
+  <div id="bd-chart"></div>
+  <label class="f">Was sagt dein Chart heute? Bist du über oder unter der Ideallinie?</label>
+  <textarea data-k="bd_text"></textarea>
+</div>
+
+<div class="card eco">
+  <div class="kicker">Nachhaltig gedacht</div>
+  <p>Wer früh sieht, dass es knapp wird, kann rechtzeitig Hilfe holen. Das spart Stress und am Ende Lebensmittel, die sonst nicht rechtzeitig verarbeitet werden.</p>
+</div>
+
+<div class="card done">
+  <div class="kicker">Fertig, wenn …</div>
+  <label class="check"><input type="checkbox" data-k="d1"><span>alle 5 Aufgaben eine Scrum-Poker-Zahl haben,</span></label>
+  <label class="check"><input type="checkbox" data-k="d2"><span>du den Beispiel-Chart richtig gelesen hast,</span></label>
+  <label class="check"><input type="checkbox" data-k="d3"><span>dein eigener Chart mindestens zwei echte Tage zeigt.</span></label>
+</div>
+<div class="btns no-print">
+  <button class="btn" type="button" data-print>🖨️ Drucken / als PDF speichern</button>
+  <button class="btn ghost" type="button" data-reset>Neu anfangen</button>
+</div>
+<p class="muted no-print" style="font-size:.85rem">Deine Eingaben bleiben nur auf diesem Gerät gespeichert. Zum Abgeben: „als PDF speichern“ und die PDF bei IServ hochladen.</p>
+<div class="modal" id="reset-modal"><div class="box"><p><b>Alles löschen und neu anfangen?</b></p><p class="muted">Deine Eingaben auf diesem Blatt gehen verloren.</p>
+<div class="btns"><button class="btn ghost" data-no type="button">Abbrechen</button><button class="btn" data-yes type="button">Ja, löschen</button></div></div></div>
+<footer class="foot">
+  <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" class="segno"><path transform="scale(4)" class="qrline" stroke="#121417" d="M1 1.5h7m2 0h1m1 0h1m2 0h2m2 0h2m3 0h1m2 0h7m-33 1h1m5 0h1m2 0h3m3 0h1m1 0h1m2 0h4m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h4m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h3m2 0h1m2 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m4 0h1m2 0h1m2 0h3m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h2m1 0h1m2 0h1m1 0h5m-24 1h1m2 0h1m1 0h2m1 0h1m3 0h4m2 0h4m1 0h1m1 0h1m1 0h1m-27 1h2m1 0h2m2 0h3m5 0h1m3 0h2m2 0h4m3 0h2m-33 1h2m1 0h1m2 0h2m2 0h1m5 0h2m1 0h2m1 0h1m2 0h1m1 0h2m1 0h3m-32 1h1m3 0h1m1 0h3m4 0h2m1 0h1m1 0h3m2 0h3m1 0h2m-30 1h2m4 0h1m1 0h5m6 0h1m1 0h2m2 0h2m2 0h1m2 0h1m-29 1h1m2 0h2m2 0h1m3 0h2m5 0h1m2 0h2m1 0h1m1 0h3m-32 1h2m1 0h5m1 0h1m1 0h1m7 0h1m1 0h2m1 0h4m1 0h2m-31 1h2m5 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h1m4 0h3m1 0h3m1 0h2m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m-29 1h3m4 0h4m2 0h1m6 0h3m1 0h1m1 0h1m-30 1h1m5 0h1m6 0h1m2 0h1m1 0h1m1 0h1m3 0h3m3 0h1m1 0h1m-31 1h1m1 0h2m1 0h1m2 0h3m4 0h2m1 0h2m1 0h5m3 0h1m-31 1h2m1 0h8m3 0h4m2 0h2m-20 1h1m1 0h1m3 0h1m1 0h2m2 0h2m1 0h3m1 0h1m1 0h4m1 0h1m1 0h2m-33 1h2m1 0h1m2 0h3m4 0h1m1 0h1m2 0h1m1 0h3m1 0h2m1 0h2m3 0h1m-32 1h1m1 0h1m7 0h4m1 0h1m1 0h1m2 0h1m3 0h3m1 0h1m1 0h2m-33 1h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m1 0h6m3 0h1m-25 1h2m2 0h1m1 0h1m4 0h6m3 0h2m1 0h2m-33 1h7m2 0h2m1 0h2m6 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-31 1h1m5 0h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h2m1 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h3m3 0h1m3 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m-30 1h1m1 0h3m1 0h1m3 0h1m1 0h1m4 0h1m2 0h2m6 0h1m3 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h6m2 0h1m1 0h4m-27 1h7m1 0h4m2 0h1m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m2 0h1"/></svg>
+</div>
+  <div>
+    <div class="kicker">Am Handy öffnen</div>
+    <a class="link" href="https://hkletti.github.io/nasch13-bfs-hw/hw004-1">hkletti.github.io/nasch13-bfs-hw/hw004-1</a>
+    <div class="src">Merkblatt M1 „So arbeiten wir mit Scrum“ (Scrum Poker, Arbeitsfortschritt) · Scrum nach „Scrum im Unterricht“ (Hopp Foundation) · Nachhaltige Schülerfirma 13 der BBS II Wolfsburg · BBS II Wolfsburg Berufsbildende Schulen</div>
+    <div style="margin-top:.35rem"><span class="sdg">SDG 4 Hochwertige Bildung</span></div>
+  </div>
+</footer>
+</div>
+<script src="assets/blatt.js"></script><script src="assets/burndown.js"></script>
+</body></html>
