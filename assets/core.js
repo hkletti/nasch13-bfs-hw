@@ -147,5 +147,26 @@
     return { test, seed, nameHash: nh, correct, percent, grade, paper: buildPaper(test, seed) };
   }
 
-  root.NaschCore = { EPOCH, buildPaper, fillText, normName, nameHash, makeResult, readResult, makeFeedback, readFeedback, mulberry32, shuffle };
+  /* Vortragscode: V-Präfix-…; Seed, Name, abgehakte Kernpunkte (Bitmaske), Tag */
+  function makeTalk(prefix, v) {
+    const w = new BitW();
+    w.put(1, 2); w.put(v.seed, 20); w.put(v.nameHash, 12); w.put(v.mask & 255, 8);
+    w.put(Math.max(0, Math.min(4095, Math.floor((v.date - EPOCH) / 86400000))), 12);
+    w.put(check(w.bits, 10), 10);
+    return 'V-' + prefix + '-' + group(toB32(w.bits));
+  }
+  function readTalk(code) {
+    const m = String(code).trim().toUpperCase().match(/^V-([A-Z]{2,5})-([0-9A-Z-]+)$/);
+    if (!m) throw new Error('Kein gültiger Vortragscode');
+    const bits = fromB32(cleanCode(m[2]));
+    const r = new BitR(bits);
+    if (r.get(2) !== 1) throw new Error('Code ungültig');
+    const seed = r.get(20), nh = r.get(12), mask = r.get(8), day = r.get(12);
+    const end = r.p, sum = r.get(10);
+    if (check(bits.slice(0, end), 10) !== sum) throw new Error('Prüfsumme falsch (Tippfehler?)');
+    let n = 0; for (let i = 0; i < 8; i++) if (mask & (1 << i)) n++;
+    return { prefix: m[1], seed, nameHash: nh, mask, checked: n, date: new Date(EPOCH + day * 86400000) };
+  }
+
+  root.NaschCore = { makeTalk, readTalk, EPOCH, buildPaper, fillText, normName, nameHash, makeResult, readResult, makeFeedback, readFeedback, mulberry32, shuffle };
 })(typeof window !== 'undefined' ? window : globalThis);
