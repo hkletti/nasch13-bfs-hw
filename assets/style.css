@@ -1,0 +1,121 @@
+/* NaSch13 · Arbeitsblätter BFS Hauswirtschaft · gemeinsames Design */
+:root{
+  --ink:#121417; --muted:#5b6270; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff;
+  --blue:#3563c9; --blue-soft:#eaf0fc; --green:#13996b; --green-soft:#e6f6ef;
+  --amber:#b7791f; --amber-soft:#fdf4e3; --red:#c53030; --red-soft:#fdecec;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+a{color:var(--blue)}
+h1{font-size:1.45rem;line-height:1.2;margin:.2rem 0 .3rem}
+h2{font-size:1.1rem;margin:0 0 .5rem;display:flex;align-items:center;gap:.5rem}
+h2 .n{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.9rem;flex:none}
+p{margin:.3rem 0 .6rem}
+small,.muted{color:var(--muted)}
+
+/* Kopf */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:var(--r);padding:10px 14px;border:1px solid var(--line)}
+.top img{height:46px;width:auto;display:block}
+.top .nasch{height:58px}
+.top .mid{text-align:center;flex:1;min-width:0}
+.code{display:inline-block;font:600 .78rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;background:var(--ink);color:#fff;padding:.32rem .5rem;border-radius:6px}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:.2rem .55rem;border-radius:99px;background:var(--blue-soft);color:var(--blue)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.hero{margin:12px 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:.5rem 0 0}
+.progress>i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+/* Karten */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;margin:12px 0}
+.card.mission{border-left:6px solid var(--blue)}
+.card.goal{border-left:6px solid var(--green)}
+.card.proof{border-left:6px solid var(--amber);background:#fffdf8}
+.card.eco{border-left:6px solid var(--green);background:#fbfefc}
+.card.done{border-left:6px solid var(--ink)}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.verb{font-weight:700}
+
+/* Eingaben */
+label.f{display:block;font-weight:600;margin:.6rem 0 .2rem}
+input[type=text],input[type=number],input[type=time],select,textarea{width:100%;font:inherit;padding:.6rem .7rem;border:1.5px solid #cfd5de;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:4.2rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--blue-soft);border-color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:1.35rem;height:1.35rem;margin-top:.15rem;flex:none;accent-color:var(--green)}
+table.t{width:100%;border-collapse:collapse;font-size:.95rem}
+table.t th,table.t td{border:1px solid var(--line);padding:.45rem;vertical-align:top;text-align:left}
+table.t th{background:var(--bg);font-size:.85rem}
+table.t td textarea,table.t td input,table.t td select{min-height:0;padding:.4rem}
+
+/* Sprint-Leiste */
+.sprint .task{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.sprint .task:last-child{border-bottom:0}
+.sprint .pts{flex:none;font:700 .8rem/1 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.3rem .4rem;min-width:2.2rem;text-align:center}
+.sprint .txt{flex:1}
+.state{display:flex;gap:4px;flex:none;margin-left:auto}
+.state button{font:600 .72rem/1 system-ui;border:1.5px solid #cfd5de;background:#fff;border-radius:8px;padding:.4rem .45rem;color:var(--muted)}
+.state button.on[data-s="1"]{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.state button.on[data-s="2"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.state button.on[data-s="0"]{background:var(--bg);border-color:var(--ink);color:var(--ink)}
+
+/* Knöpfe */
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.btn{appearance:none;border:0;border-radius:12px;padding:.75rem 1rem;font:600 1rem/1.1 system-ui;background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.blue{background:var(--blue)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.45}
+.speak{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:.25rem .55rem;font-size:.9rem;cursor:pointer;margin-left:auto}
+
+/* Fuß */
+.foot{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:14px}
+.foot .qr{width:92px;height:92px;flex:none}
+.foot .qr svg{width:100%;height:100%}
+.foot .link{font:600 .95rem/1.3 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.foot .src{font-size:.78rem;color:var(--muted);margin-top:.3rem}
+.sdg{display:inline-block;font-weight:700;font-size:.78rem;color:#fff;background:var(--green);border-radius:6px;padding:.2rem .45rem}
+
+/* Lerncheck */
+.timer{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-radius:0 0 12px 12px;padding:.5rem .9rem;display:flex;justify-content:space-between;font-weight:600}
+.warn{background:var(--red-soft);color:var(--red);border:1.5px solid var(--red);border-radius:12px;padding:.6rem .8rem;font-weight:600;margin:10px 0}
+.opt{display:flex;gap:.6rem;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:.6rem .7rem;margin:.4rem 0;cursor:pointer}
+.opt input{width:1.3rem;height:1.3rem;margin-top:.1rem;flex:none;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.bigcode{font:700 1.25rem/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;background:var(--bg);border:2px dashed var(--ink);border-radius:12px;padding:.8rem;text-align:center;word-break:break-all;user-select:all}
+.res{display:flex;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.res .mark{flex:none;font-weight:800;width:1.6rem;text-align:center}
+.res.ok .mark{color:var(--green)} .res.no .mark{color:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(18,20,23,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%}
+
+.print-only{display:none}
+.lines{border-bottom:1px solid #999;height:1.7rem}
+
+/* Druck: A4, Graustufen, Eingaben als Linien */
+@media print{
+  @page{size:A4;margin:12mm 12mm 12mm 12mm}
+  body{background:#fff;font-size:10pt;color:#000}
+  h1{font-size:15pt}h2{font-size:11pt}p{margin:.15rem 0 .3rem}label.f{margin:.3rem 0 .1rem}
+  .wrap{max-width:none;padding:0}
+  .no-print,.btns,.speak,.state button:not(.on){display:none!important}
+  .print-only{display:block}
+  .card,.top,.foot{border:1px solid #999;border-radius:8px;padding:8px 10px;margin:6px 0;background:#fff!important}
+  .top,.foot,.card.mission,.card.goal,.card.eco,.card.done,.check,tr,label.f{break-inside:avoid}
+  label.f{break-after:avoid}
+  .card.mission,.card.goal,.card.proof,.card.eco,.card.done{border-left-width:4px;border-left-color:#000}
+  .tag,.sdg,.code{background:#fff!important;color:#000!important;border:1px solid #000}
+  h2 .n{background:#fff;color:#000;border:1.5px solid #000}
+  input[type=text],input[type=number],input[type=time],select,textarea{border:0;border-bottom:1px solid #777;border-radius:0;padding:2px 0;min-height:1.6rem}
+  textarea{min-height:2.5rem;background:repeating-linear-gradient(#fff 0 1.55rem,#bbb 1.55rem 1.6rem)}
+  .progress{display:none}
+  .top img{height:38px}.top .nasch{height:48px}
+  .foot .qr{width:70px;height:70px}
+  a{color:#000;text-decoration:none}
+}
