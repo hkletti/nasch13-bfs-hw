@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW4-02 · Blatt 1 · Würzen und Anrichten – Einstieg · NaSch13</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body data-sheet="hw402-1">
+<div class="wrap">
+<header class="top">
+  <img src="assets/logo-schule.png" alt="BBS II Wolfsburg Berufsbildende Schulen">
+  <div class="mid"><span class="code">HW4-02 · Blatt 1</span><div class="muted" style="font-size:.8rem;margin-top:.25rem">BFS Hauswirtschaft</div></div>
+  <img class="nasch" src="assets/logo-nasch13.png" alt="Nachhaltige Schülerfirma 13 der BBS II Wolfsburg">
+</header>
+<div class="hero">
+  <div class="meta"><span class="tag">LF 4 · Komplexe Versorgungsleistungen</span><span class="tag green">Blatt 1 · Einstieg</span></div>
+  <h1>Würzen und Anrichten – Einstieg</h1>
+  <div class="print-only">Name: ______________________________ Klasse: ________ Datum: __________</div>
+</div>
+
+
+<div class="card mission">
+  <div class="kicker">Deine Mission <button class="speak no-print" type="button">🔊 Vorlesen</button></div>
+  <p>„Das Auge isst mit.“ Die Linsensuppe der NaSch13 schmeckt gut, sieht aber langweilig aus. Die Geschäftsführung fragt: <b>„Wie wird daraus ein Gericht, das man fotografieren will?“</b></p>
+</div>
+
+<div class="card goal">
+  <div class="kicker">Dein Ziel heute</div>
+  <p>Am Ende kennst du Kräuter und Gewürze, weißt wie man abschmeckt und kennst Regeln für schönes Anrichten.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">1</span> Was weißt du schon?</h2>
+  <p><span class="verb">Schreibe</span> Stichworte. Es gibt hier kein Falsch.</p>
+  <label class="f">Welche Gewürze und Kräuter kennst du?</label>
+  <textarea data-k="f1"></textarea>
+  <label class="f">Was macht ein Gericht auf einem Foto schön?</label>
+  <textarea data-k="f2"></textarea>
+</div>
+
+<div class="card proof">
+  <h2><span class="n">2</span> Kräuter- und Gewürz-Test</h2>
+  <p><span class="verb">Riech</span> und <span class="verb">probiere</span> (wenn erlaubt) vier Kräuter oder Gewürze aus unserer Küche. <span class="verb">Beschreibe</span>.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Kraut / Gewürz</th><th>Geruch / Geschmack</th><th>Passt zu …</th></tr>
+    <tr><td><input type="text" data-k="f3"></td><td><input type="text" data-k="f4"></td><td><input type="text" data-k="f5"></td></tr>
+    <tr><td><input type="text" data-k="f6"></td><td><input type="text" data-k="f7"></td><td><input type="text" data-k="f8"></td></tr>
+    <tr><td><input type="text" data-k="f9"></td><td><input type="text" data-k="f10"></td><td><input type="text" data-k="f11"></td></tr>
+    <tr><td><input type="text" data-k="f12"></td><td><input type="text" data-k="f13"></td><td><input type="text" data-k="f14"></td></tr>
+  </table></div>
+  <label class="f">Bestätigt von (Kürzel einer Lehrkraft oder Person aus dem Team)</label>
+  <input type="text" data-k="kz15" placeholder="Kürzel">
+</div>
+
+<div class="card">
+  <h2><span class="n">3</span> Lies im Fachbuch</h2>
+  <p><span class="verb">Lies</span> im Fachbuch S. 314–342. <span class="verb">Hake ab</span>, was du gelesen hast.</p>
+  <label class="check"><input type="checkbox" data-k="f16"><span>Würzen (S. 314)</span></label>
+  <label class="check"><input type="checkbox" data-k="f17"><span>Kräuter und Gewürze (S. 318)</span></label>
+  <label class="check"><input type="checkbox" data-k="f18"><span>Anrichten (S. 334)</span></label>
+  <label class="f">Das war neu für mich:</label>
+  <textarea data-k="f19"></textarea>
+</div>
+
+<div class="card sprint">
+  <h2><span class="n">4</span> Mein Mini-Board</h2>
+  <p class="muted">Tippe bei jeder Aufgabe auf den Stand: Aufgabe → In Arbeit → Erledigt.</p>
+  <div class="task" data-task="a1" data-pts="1"><span class="pts">1</span><span class="txt">Was weißt du schon?</span><span class="state"><button data-s="0">Aufgabe</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="task" data-task="a2" data-pts="3"><span class="pts">3</span><span class="txt">Kräuter-Test</span><span class="state"><button data-s="0">Aufgabe</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="task" data-task="a3" data-pts="5"><span class="pts">5</span><span class="txt">Fachbuch S. 314–342 lesen</span><span class="state"><button data-s="0">Aufgabe</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="progress"><i id="bar"></i></div><small id="barlbl"></small>
+</div>
+
+<div class="card eco">
+  <div class="kicker">Nachhaltig gedacht</div>
+  <p>Frische Kräuter aus dem Schulgarten oder vom Fensterbrett sparen Verpackung und Transport (SDG 12).</p>
+</div>
+
+<div class="card done">
+  <div class="kicker">Fertig, wenn …</div>
+  <label class="check"><input type="checkbox" data-k="d1"><span>der Kräuter-Test vier Einträge und ein Kürzel hat,</span></label>
+  <label class="check"><input type="checkbox" data-k="d2"><span>du fünf Kräuter oder Gewürze nennen kannst,</span></label>
+  <label class="check"><input type="checkbox" data-k="d3"><span>du die Fachbuch-Seiten abgehakt hast.</span></label>
+</div>
+<div class="btns no-print">
+  <button class="btn" type="button" data-print>🖨️ Drucken / als PDF speichern</button>
+  <button class="btn ghost" type="button" data-reset>Neu anfangen</button>
+</div>
+<p class="muted no-print" style="font-size:.85rem">Deine Eingaben bleiben nur auf diesem Gerät gespeichert. Zum Abgeben: „als PDF speichern“ und die PDF bei IServ hochladen.</p>
+<div class="modal" id="reset-modal"><div class="box"><p><b>Alles löschen und neu anfangen?</b></p><p class="muted">Deine Eingaben auf diesem Blatt gehen verloren.</p>
+<div class="btns"><button class="btn ghost" data-no type="button">Abbrechen</button><button class="btn" data-yes type="button">Ja, löschen</button></div></div></div>
+<footer class="foot">
+  <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" class="segno"><path transform="scale(4)" class="qrline" stroke="#121417" d="M1 1.5h7m3 0h2m4 0h1m1 0h6m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m5 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m7 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m3 0h5m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h3m3 0h3m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m-22 1h1m1 0h5m2 0h2m1 0h3m1 0h5m1 0h1m3 0h5m-29 1h1m1 0h1m2 0h7m2 0h6m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h3m2 0h2m1 0h3m2 0h5m8 0h1m1 0h1m1 0h1m-29 1h1m1 0h2m3 0h2m1 0h2m1 0h1m1 0h2m2 0h1m6 0h5m-31 1h1m2 0h2m2 0h1m1 0h2m1 0h3m2 0h2m4 0h1m1 0h3m-30 1h1m1 0h2m3 0h2m1 0h3m2 0h1m1 0h2m4 0h4m2 0h1m1 0h2m-32 1h1m4 0h1m1 0h2m2 0h1m2 0h3m2 0h2m3 0h2m2 0h3m-32 1h1m4 0h1m1 0h3m2 0h1m2 0h1m2 0h1m2 0h3m1 0h2m1 0h3m-31 1h2m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m1 0h1m6 0h2m1 0h2m3 0h1m-32 1h5m1 0h2m1 0h2m2 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h4m-33 1h4m2 0h1m1 0h2m5 0h1m2 0h1m2 0h2m1 0h2m1 0h2m1 0h1m-29 1h1m4 0h1m2 0h1m3 0h1m1 0h1m3 0h3m2 0h7m-32 1h1m1 0h1m1 0h4m1 0h1m2 0h3m3 0h1m4 0h1m3 0h3m-30 1h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m2 0h1m1 0h2m2 0h2m2 0h1m1 0h1m-33 1h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h1m1 0h2m4 0h1m7 0h1m2 0h3m2 0h1m2 0h1m1 0h2m-31 1h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m3 0h1m1 0h2m1 0h7m-21 1h4m1 0h2m1 0h6m2 0h1m3 0h1m1 0h3m-33 1h7m2 0h1m1 0h3m1 0h3m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m1 0h1m1 0h1m2 0h3m2 0h4m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m2 0h1m1 0h1m2 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h4m4 0h1m3 0h2m-28 1h1m5 0h1m2 0h7m5 0h2m2 0h2m1 0h3m-31 1h7m1 0h1m5 0h2m1 0h2m3 0h6m1 0h1m1 0h1"/></svg>
+</div>
+  <div>
+    <div class="kicker">Am Handy öffnen</div>
+    <a class="link" href="https://hkletti.github.io/nasch13-bfs-hw/hw402-1">hkletti.github.io/nasch13-bfs-hw/hw402-1</a>
+    <div class="src">Fachbuch „Einfach Koch(en) lernen“, S. 314–342 · Scrum nach „Scrum im Unterricht“ (Hopp Foundation) · Nachhaltige Schülerfirma 13 der BBS II Wolfsburg · BBS II Wolfsburg Berufsbildende Schulen</div>
+    <div style="margin-top:.35rem"><span class="sdg">SDG 12 Nachhaltig konsumieren</span></div>
+  </div>
+</footer>
+</div>
+<script src="assets/blatt.js"></script>
+</body></html>

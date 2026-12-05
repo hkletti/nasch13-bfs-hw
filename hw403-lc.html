@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW4-03 · Lerncheck · Lerncheck Kaufvertrag, Kasse und Belege · NaSch13</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body data-sheet="hw403-lc">
+<div class="wrap">
+<header class="top">
+  <img src="assets/logo-schule.png" alt="BBS II Wolfsburg Berufsbildende Schulen">
+  <div class="mid"><span class="code">HW4-03 · Lerncheck</span><div class="muted" style="font-size:.8rem;margin-top:.25rem">BFS Hauswirtschaft</div></div>
+  <img class="nasch" src="assets/logo-nasch13.png" alt="Nachhaltige Schülerfirma 13 der BBS II Wolfsburg">
+</header>
+<div class="hero">
+  <div class="meta"><span class="tag">LF 4</span><span class="tag green">Lerncheck</span></div>
+  <h1>Lerncheck Kaufvertrag, Kasse und Belege</h1>
+  <div class="print-only">Name: ______________________________ Klasse: ________ Datum: __________</div>
+</div>
+
+<section data-view="start">
+  <div class="card mission"><div class="kicker">So läuft der Lerncheck</div>
+    <p>Du bekommst <b>10 Fragen</b> und hast <b>15 Minuten</b>. Jede Person hat andere Fragen in anderer Reihenfolge.</p>
+    <p>Bleib auf dieser Seite. Wenn du die Seite verlässt (andere App, Suche, KI), wird das gezählt.</p>
+    <p>Am Ende bekommst du einen <b>Code</b>. Den gibst du in der IServ-Aufgabe „Lerncheck-Codes Kaufvertrag, Kasse und Belege (NaSch13)“ ab. Die Seite zeigt dir danach Schritt für Schritt, wie das geht.</p><p>Dein Ergebnis siehst du, wenn deine Lehrkraft ausgewertet hat.</p></div>
+  <div class="card">
+    <label class="f" for="name">Vor- und Nachname</label><input type="text" id="name" autocomplete="name">
+    <label class="f" for="klasse">Klasse</label><input type="text" id="klasse">
+    <label class="check" style="margin-top:.6rem"><input type="checkbox" id="rules"><span>Ich arbeite allein, ohne Hilfe und ohne andere Apps.</span></label>
+    <div class="warn" id="start-err" style="background:none;border:0;padding:0;margin:.3rem 0"></div>
+    <div class="btns"><button class="btn blue" id="start-btn" type="button">Lerncheck starten</button></div>
+  </div>
+</section>
+<section data-view="test" hidden>
+  <div class="timer"><span>⏱ <span id="clock"></span></span><span id="answered"></span></div>
+  <div class="warn" id="leaves" hidden>⚠️ Du hast die Seite <span id="leaves-n"></span>× verlassen. Das sieht deine Lehrkraft.</div>
+  <div id="questions"></div>
+  <div class="btns"><button class="btn green" id="submit-btn" type="button">Abgeben</button></div>
+</section>
+<section data-view="done" hidden>
+  <div class="card done"><div class="kicker">Geschafft – jetzt abgeben</div>
+    <p>Dein Lerncheck ist fertig. Damit er zählt, musst du deinen <b>Code bei IServ abgeben</b>. Das dauert 1 Minute.</p>
+    <p id="code-name" class="muted"></p>
+    <div class="bigcode" id="code"></div>
+  </div>
+  <div class="card steps">
+    <div class="kicker">So gibst du ab – Schritt für Schritt</div>
+    <div class="step"><div class="num">1</div><div><b>Code kopieren.</b> Tippe auf den blauen Knopf. Dein Name und dein Code sind jetzt kopiert.
+      <button class="btn blue big" id="copy" type="button" style="margin-top:.5rem">📋 Name und Code kopieren</button>
+      <small class="muted">Klappt nicht? Mach ein Foto vom Code und schreib ihn später ab.</small></div></div>
+    <div class="step"><div class="num">2</div><div><b>IServ-Aufgabe öffnen.</b> Tippe auf den Knopf. Wenn IServ fragt: mit deinem Schulkonto anmelden.
+      <a class="btn big" id="iserv-link" href="https://bbs2wob.de/iserv/exercise" target="_blank" rel="noopener" style="margin-top:.5rem">➜ IServ-Aufgabe „Lerncheck-Codes Kaufvertrag, Kasse und Belege (NaSch13)“ öffnen</a>
+      <small class="muted">Oder selbst: IServ-App → <b>Aufgaben</b> → „Lerncheck-Codes Kaufvertrag, Kasse und Belege (NaSch13)“.</small></div></div>
+    <div class="step"><div class="num">3</div><div><b>Code einfügen.</b> Scrolle nach unten zu <b>„Abgabe“</b>. Tippe lange in das Textfeld und wähle <b>„Einfügen“</b>.
+      <div class="phone" aria-hidden="true"><div class="bar">IServ · Aufgaben</div><div class="box"><b>Abgabe</b><div class="field hl">Mia Muster · KAS-8Y4G-4G8B-…</div><span class="pop">Einfügen</span></div></div></div></div>
+    <div class="step"><div class="num">4</div><div><b>Abgeben.</b> Tippe auf <b>„Abgeben“</b> und bestätige. Fertig ist es erst, wenn IServ die Abgabe anzeigt.
+      <div class="phone" aria-hidden="true"><div class="bar">IServ · Aufgaben</div><div class="box"><b>Abgabe</b><div class="field">Mia Muster · KAS-8Y4G-4G8B-…</div><span class="pbtn hl">Abgeben</span></div></div>
+      <small class="muted">Die Bilder sind vereinfacht. Bei dir sieht IServ ähnlich aus.</small></div></div>
+    <div class="step"><div class="num">✓</div><div><b>Kontrolle:</b> Zeig deiner Lehrkraft kurz den Bildschirm mit „abgegeben“.</div></div>
+  </div>
+</section>
+<div class="card no-print" style="margin-top:22px"><div class="kicker">Rückmeldung ansehen</div>
+  <p>Hast du von deiner Lehrkraft einen Rückmeldecode bekommen? Tippe ihn hier ein.</p>
+  <input type="text" id="fb-code" placeholder="R-KAS-…" autocapitalize="characters">
+  <div class="btns"><button class="btn ghost" id="fb-btn" type="button">Rückmeldung zeigen</button></div>
+</div>
+<div id="fb-out"></div>
+<div class="modal" id="submit-modal"><div class="box"><p><b>Jetzt abgeben?</b></p><p class="muted" id="submit-info"></p>
+<div class="btns"><button class="btn ghost" id="submit-no" type="button">Weiter bearbeiten</button><button class="btn green" id="submit-yes" type="button">Ja, abgeben</button></div></div></div>
+
+<footer class="foot">
+  <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" class="segno"><path transform="scale(4)" class="qrline" stroke="#121417" d="M1 1.5h7m1 0h1m4 0h1m2 0h8m2 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m3 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m7 0h1m1 0h2m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m6 0h1m2 0h1m2 0h2m-25 1h1m1 0h2m1 0h3m1 0h3m2 0h1m2 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h2m-28 1h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h8m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h2m2 0h3m2 0h1m-32 1h2m1 0h2m1 0h3m2 0h3m1 0h1m1 0h2m4 0h2m1 0h1m1 0h1m2 0h1m-31 1h3m1 0h2m1 0h1m1 0h1m3 0h1m2 0h2m5 0h1m1 0h3m-29 1h2m1 0h1m3 0h1m4 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m2 0h2m-30 1h2m2 0h1m1 0h1m2 0h1m2 0h5m3 0h1m1 0h1m1 0h4m-29 1h1m1 0h2m2 0h1m1 0h1m2 0h1m3 0h1m1 0h6m1 0h2m1 0h3m-31 1h1m2 0h5m2 0h3m2 0h1m2 0h4m1 0h1m1 0h2m1 0h3m-29 1h3m2 0h2m3 0h2m1 0h1m1 0h1m2 0h7m1 0h2m2 0h1m-33 1h2m2 0h4m2 0h6m1 0h1m3 0h2m1 0h2m1 0h2m1 0h1m-31 1h3m1 0h2m3 0h1m2 0h2m1 0h2m5 0h4m2 0h1m2 0h2m-33 1h2m2 0h3m1 0h1m5 0h2m2 0h2m1 0h1m1 0h3m3 0h3m-32 1h1m1 0h4m1 0h1m1 0h1m3 0h3m1 0h2m4 0h1m2 0h2m2 0h1m1 0h1m-31 1h1m3 0h1m1 0h1m1 0h1m1 0h1m3 0h2m2 0h4m3 0h6m-32 1h2m4 0h5m4 0h1m1 0h2m2 0h1m2 0h1m2 0h2m-30 1h1m1 0h2m2 0h3m2 0h3m1 0h1m1 0h1m2 0h1m1 0h7m-21 1h2m4 0h4m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m-32 1h7m1 0h1m1 0h1m1 0h3m4 0h2m2 0h2m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h1m2 0h1m2 0h1m1 0h1m4 0h1m1 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m4 0h2m2 0h1m1 0h1m1 0h10m1 0h1m-31 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m2 0h3m2 0h3m2 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m2 0h1m1 0h1m3 0h2m-28 1h1m5 0h1m2 0h1m2 0h9m1 0h4m1 0h2m3 0h1m-33 1h7m1 0h5m2 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3"/></svg>
+</div>
+  <div>
+    <div class="kicker">Am Handy öffnen</div>
+    <a class="link" href="https://hkletti.github.io/nasch13-bfs-hw/hw403-lc">hkletti.github.io/nasch13-bfs-hw/hw403-lc</a>
+    <div class="src">Blatt HW4-03 · Scrum nach „Scrum im Unterricht“ (Hopp Foundation) · Nachhaltige Schülerfirma 13 der BBS II Wolfsburg · BBS II Wolfsburg Berufsbildende Schulen</div>
+    
+  </div>
+</footer>
+</div>
+<script src="assets/core.js"></script><script src="assets/tests/KAS.js"></script><script src="assets/lerncheck.js"></script>
+</body></html>
