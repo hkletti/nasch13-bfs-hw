@@ -18,12 +18,12 @@
 
 <div class="card mission">
   <div class="kicker">Deine Mission <button class="speak no-print" type="button">🔊 Vorlesen</button></div>
-  <p>Jeder Arbeitstag in der NaSch13 beginnt mit einem kurzen <b>Stand-up</b> am Board: 10 Minuten, alle stehen. Am Ende eines Sprints schaut das Team zurück: Was lief gut? Was machen wir besser? Heute übst du beides und holst dir deinen <b>Startup-Pass</b>.</p>
+  <p>Jeder Arbeitstag beginnt mit einem kurzen <b>Stand-up</b>: Du notierst in einer Minute, wo du stehst. Am Ende eines Sprints prüfst du selbst dein Ergebnis (<b>Review</b>) und schaust zurück: Was lief gut? Was mache ich besser (<b>Retro</b>)? Das alles machst du erst einmal allein. Heute übst du es und holst dir deinen <b>Startup-Pass</b>.</p>
 </div>
 
 <div class="card goal">
   <div class="kicker">Dein Ziel heute</div>
-  <p>Am Ende kannst du im Stand-up in einer Minute sagen, wo du stehst, und einen Rückblick auf deine Arbeit schreiben.</p>
+  <p>Am Ende kannst du in einer Minute notieren, wo du stehst, dein Ergebnis selbst prüfen und einen Rückblick auf deine Arbeit schreiben.</p>
 </div>
 
 <div class="card">
@@ -38,18 +38,27 @@
 </div>
 
 <div class="card proof">
-  <h2><span class="n">2</span> Laut üben</h2>
-  <p><span class="verb">Sprich</span> deine drei Antworten einer Person aus deiner Klasse vor. Höchstens eine Minute. Sie stoppt die Zeit.</p>
-  <div class="row">
-    <div><label class="f">Meine Zeit (Sekunden)</label><input type="number" inputmode="numeric" data-k="z1"></div>
-    <div><label class="f">Kürzel der Person</label><input type="text" data-k="z2"></div>
-  </div>
-  <label class="f">Was hat die Person gut gefunden?</label>
+  <h2><span class="n">2</span> Kurz und knapp</h2>
+  <p><span class="verb">Lies</span> deine drei Antworten für dich vor. <span class="verb">Stoppe</span> die Zeit selbst mit dem Handy. Höchstens eine Minute.</p>
+  <label class="f">Meine Zeit (Sekunden)</label><input type="number" inputmode="numeric" data-k="z1">
+  <label class="f">Was streiche ich, damit es kürzer und klarer wird?</label>
   <input type="text" data-k="z3">
+  <p class="muted">Freiwilliges Extra: Wenn du magst, sprich deine Antworten einer Person vor, der du vertraust.</p>
 </div>
 
 <div class="card">
-  <h2><span class="n">3</span> Mein Rückblick (Retrospektive)</h2>
+  <h2><span class="n">3</span> Mein Review</h2>
+  <p><span class="verb">Prüfe</span> selbst: Hast du dein Ziel erreicht? Nimm deine Kriterien aus Scrum-Start 2 („Fertig, wenn …“).</p>
+  <label class="f">Mein Kriterium war:</label>
+  <input type="text" data-k="rv1" placeholder="Fertig, wenn …">
+  <label class="f">Erreicht?</label>
+  <select data-k="rv2"><option></option><option>ja</option><option>teilweise</option><option>noch nicht</option></select>
+  <label class="f">Woran sehe ich das?</label>
+  <input type="text" data-k="rv3">
+</div>
+
+<div class="card">
+  <h2><span class="n">4</span> Mein Rückblick (Retrospektive)</h2>
   <p><span class="verb">Denk</span> an deine Arbeit mit den Scrum-Start-Blättern. <span class="verb">Fülle</span> die vier Felder aus.</p>
   <div class="two">
     <div><label class="f">😊 Das lief gut</label><textarea data-k="v1"></textarea></div>
@@ -60,7 +69,7 @@
 </div>
 
 <div class="card">
-  <h2><span class="n">4</span> KI-Check</h2>
+  <h2><span class="n">5</span> KI-Check</h2>
   <p><span class="verb">Frag</span> eine KI: „Was ist ein Burndown-Chart?“ <span class="verb">Vergleiche</span> mit deinem eigenen Chart aus Scrum-Start 4.</p>
   <label class="f">Was davon stimmt für deinen Chart? Was passt nicht?</label>
   <textarea data-k="ki"></textarea>
@@ -68,7 +77,7 @@
 
 <div class="card done">
   <div class="kicker">Mein Startup-Pass</div>
-  <p>Kannst du diese Wörter jemandem erklären? <span class="verb">Hake ab</span>, was du sicher kannst.</p>
+  <p>Kannst du diese Wörter mit eigenen Worten erklären? <span class="verb">Hake ab</span>, was du sicher kannst.</p>
   <label class="check"><input type="checkbox" data-k="w1"><span>Warum</span></label>
   <label class="check"><input type="checkbox" data-k="w2"><span>Arbeitspaket, Aufgabe, Kriterium</span></label>
   <label class="check"><input type="checkbox" data-k="w3"><span>Scrumboard: Aufgaben, In Arbeit, Erledigt</span></label>
@@ -78,7 +87,7 @@
   <label class="check"><input type="checkbox" data-k="w7"><span>Scrum Captain und Teamkodex</span></label>
   <label class="f">Lehrkraft bestätigt den Startup-Pass (Kürzel, Datum)</label>
   <input type="text" data-k="pass">
-  <p class="muted">Danach: <b>Lerncheck Scrum</b> und dann geht es ins Team.</p>
+  <p class="muted">Danach: <b>Lerncheck Scrum</b>.</p>
 </div>
 <div class="btns no-print">
   <button class="btn" type="button" data-print>🖨️ Drucken / als PDF speichern</button>
