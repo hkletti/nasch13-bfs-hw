@@ -8,3 +8,9 @@ Arbeitsblätter und Lernchecks für die einjährige Berufsfachschule Hauswirtsch
 - Scrum-Grundlagen nach „Scrum im Unterricht“ (Hopp Foundation). Seitenverweise beziehen sich auf das Fachbuch „Einfach Koch(en) lernen – Fachpraktiker Küche“ (Europa-Lehrmittel); Inhalte daraus werden nicht übernommen.
 
 Online: https://hkletti.github.io/nasch13-bfs-hw-ernaehrung/
+
+## Lernentwicklungsgespräch (Ordner `lernstand/`)
+
+Digitale Fassung des Materials „Lernentwicklungsgespräch BF“: Bogen „Mein Lernstand“ für Schülerinnen und Schüler, Einschätzungsbogen und Gesprächsansicht für die Lehrkraft, Blatt „Meine Lernziele“. Es liegen keine Daten von Schülerinnen und Schülern im Repository. Die Bögen werden auf dem Gerät verschlüsselt und nur mit dem Passwort der Lehrkraft geöffnet. Mehr dazu in `lernstand/README.md`.
+
+Online: https://hkletti.github.io/nasch13-bfs-hw-ernaehrung/lernstand/
