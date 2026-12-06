@@ -229,13 +229,16 @@
     LEG.scannen({ titel: "QR-Code vom Bogen scannen",
       text: "Die Schülerin oder der Schüler zeigt den QR-Code auf dem Handy. Halte ihn ruhig vor die Kamera.",
       pruefe: function (t) { return K.codesFinden(t).length > 0; } })
-      .then(function (text) { if (text) LK.codesUebernehmen(K.codesFinden(text), danach); });
+      .then(function (text) { if (text) LK.codesUebernehmen(K.codesFinden(text, L.keys), danach); });
   };
   function codesDialog() {
     var feld = h("textarea", { rows: 7, placeholder: "Codes aus IServ hier einfügen (LS1…). Mehrere Codes auf einmal sind möglich." });
+    var iserv = /^https:\/\//.test(String(CFG.iservLehrkraft || "")) ? CFG.iservLehrkraft : "";
     LEG.dialog({ titel: "Codes einlesen", breit: true,
       inhalt: ["Füge einen oder mehrere Codes ein. Text davor oder dahinter stört nicht.", feld,
-        h("div", { class: "btns" }, h("button", { type: "button", class: "btn leise", onclick: function (ev) {
+        h("div", { class: "btns" },
+          iserv ? h("a", { class: "btn leise", href: iserv, target: "_blank", rel: "noopener noreferrer" }, "Abgaben in IServ öffnen") : null,
+          h("button", { type: "button", class: "btn leise", onclick: function (ev) {
           var kasten = ev.target.closest(".dlg-kasten");
           if (kasten && kasten.zu) kasten.zu("scan");
         } }, LEG.icon("kamera", 18), "Stattdessen QR-Code scannen"))],
@@ -243,7 +246,7 @@
       .then(function (w) {
         if (w === "scan") { LK.codeScannen(); return; }
         if (w !== true) return;
-        LK.codesUebernehmen(K.codesFinden(feld.value));
+        LK.codesUebernehmen(K.codesFinden(feld.value, L.keys));
       });
   }
 

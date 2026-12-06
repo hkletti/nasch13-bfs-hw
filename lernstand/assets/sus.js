@@ -448,7 +448,9 @@
   /* ---------- Bildschirm 13: Fertig, Code abgeben ---------- */
   function fertig() {
     if (!Z.fertig || !Z.code) { Z.schritt = S_UEBERSICHT; merke(); zeige(); return; }
-    var iserv = (CFG.iserv || {})[Z.klasse] || "";
+    var iserv = String((CFG.iserv || {})[Z.klasse] || "");
+    if (!/^https:\/\//.test(iserv)) iserv = "";
+    var aufgabe = CFG.iservTitel ? "die Aufgabe „" + CFG.iservTitel + "“" : "die Aufgabe für das Lernentwicklungsgespräch";
     var codefeld = h("div", { class: "codefeld", id: "code", tabindex: 0, "aria-label": "Dein Code" }, Z.code);
     var kopierKnopf = knopf("Code kopieren", "gross", function () {
       LEG.kopieren(Z.code).then(function (ok) {
@@ -465,7 +467,9 @@
       h("h2", null, "So gibst du deinen Bogen ab"),
       h("ol", { class: "schritte-liste" },
         h("li", null, h("span", null, "Tippe auf „Code kopieren“.")),
-        h("li", null, h("span", null, "Öffne die Aufgabe „Lernentwicklungsgespräch“ in IServ. Füge den Code dort als Text ein und gib ab.")),
+        h("li", null, h("span", null, iserv
+          ? "Tippe auf „Zu IServ“. Dort öffnet sich " + aufgabe + ". Füge den Code als Text ein und gib ab."
+          : "Öffne in IServ " + aufgabe + ". Füge den Code dort als Text ein und gib ab.")),
         h("li", null, h("span", null, "Im Gespräch kannst du auch den QR-Code unten zeigen."))),
       h("div", { class: "btns" }, kopierKnopf,
         iserv ? h("a", { class: "btn ghost gross", href: iserv, target: "_blank", rel: "noopener noreferrer" }, "Zu IServ") : null),

@@ -274,7 +274,7 @@
           h("button", { type: "button", class: "btn ghost", onclick: function () {
             var feld = h("textarea", { rows: 5, placeholder: "Code hier einfügen (LS1…)" });
             LEG.dialog({ titel: "Code einfügen", inhalt: [feld], knoepfe: [{ text: "Abbrechen", wert: false }, { text: "Einlesen", wert: true, art: "haupt" }] })
-              .then(function (w) { if (w === true) LK.codesUebernehmen(K.codesFinden(feld.value), function () { LK.zeige(); }); });
+              .then(function (w) { if (w === true) LK.codesUebernehmen(K.codesFinden(feld.value, L.keys), function () { LK.zeige(); }); });
           } }, "Code einfügen"),
           h("a", { class: "btn leise", href: "#/papier/" + p.id }, "Papierbogen übertragen")));
       }
