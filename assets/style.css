@@ -236,3 +236,5 @@ td .fb{font-size:.8rem;margin:.2rem 0 0;padding:.25rem .4rem}
 .is-no{border-color:#dc2626!important;box-shadow:0 0 0 2px #fecaca}
 .is-hint{border-color:#d97706!important}
 @media print{.fb.no,.fb.hint{display:none}.is-no,.is-hint{box-shadow:none}}
+.top .subj{display:inline-block;margin-top:.3rem;padding:.12rem .6rem;border-radius:999px;background:#117d5d;color:#fff;font-weight:800;letter-spacing:.08em;font-size:.78rem}
+@media print{.top .subj{border:1px solid #117d5d;color:#117d5d;background:none}}
