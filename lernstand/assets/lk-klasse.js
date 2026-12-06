@@ -34,17 +34,101 @@
       knoepfe: [{ text: "Schließen", wert: true, art: "haupt" }] });
   }
 
+  /* Namen aus einer eingefügten Liste oder einer Datei übernehmen. Alles bleibt im Browser. */
   function namenDialog(kl) {
-    var feld = h("textarea", { rows: 8, placeholder: "Emma Beispiel\nFynn-Luca Muster" });
-    LEG.dialog({ titel: "Namen hinzufügen", inhalt: [
-      "Eine Zeile je Person, Vorname und Nachname. Du kannst eine ganze Liste einfügen.", feld],
-      knoepfe: [{ text: "Abbrechen", wert: false }, { text: "Hinzufügen", wert: true, art: "haupt" }] })
+    var roh = "", dateiName = "", folge = "auto", neueNamen = [], knopf = null;
+    var feld = h("textarea", { rows: 5, id: "namenfeld", placeholder: "Emma Beispiel\nFynn-Luca Muster\noder: Muster, Fynn-Luca" });
+    var datei = h("input", { type: "file", id: "namendatei", accept: ".csv,.tsv,.txt,.json,text/csv,text/plain,application/json" });
+    var dateiInfo = h("p", { class: "klein muted", hidden: true });
+    var schalter = h("div", { class: "umschalter", role: "group", "aria-label": "Reihenfolge in der Liste" });
+    var vorschau = h("div", { class: "namen-vorschau", "aria-live": "polite" });
+
+    function male() {
+      LEG.leeren(schalter);
+      [["auto", "Automatisch"], ["vn", "Vorname Nachname"], ["nv", "Nachname Vorname"]].forEach(function (o) {
+        schalter.appendChild(h("button", { type: "button", class: "vgl-knopf" + (folge === o[0] ? " an" : ""),
+          "aria-pressed": folge === o[0] ? "true" : "false",
+          onclick: function () { folge = o[0]; male(); var an = schalter.querySelector(".an"); if (an) an.focus(); } }, o[1]));
+      });
+      dateiInfo.hidden = !dateiName;
+      dateiInfo.textContent = dateiName ? "Gelesen aus der Datei: " + dateiName : "";
+      var erg = LEG.namenErkennen(roh, { reihenfolge: folge, klasse: kl.name });
+      neueNamen = erg.namen.filter(function (n) { return !L.findeNachName(kl, n); });
+      var schonDa = erg.namen.length - neueNamen.length;
+      LEG.leeren(vorschau);
+      if (roh.replace(/\s+/g, "") === "") {
+        /* noch nichts da */
+      } else if (!erg.namen.length) {
+        vorschau.appendChild(h("p", { class: "namen-kopf" }, "Hier wurden keine Namen erkannt."));
+        vorschau.appendChild(h("p", { class: "klein muted" }, "Am sichersten ist eine Zeile je Person, zum Beispiel „Emma Beispiel“ oder „Beispiel, Emma“."));
+      } else {
+        vorschau.appendChild(h("p", { class: "namen-kopf" },
+          neueNamen.length === 1 ? "1 neuer Name erkannt" : neueNamen.length + " neue Namen erkannt",
+          schonDa ? h("span", { class: "muted" }, " · " + schonDa + " gibt es schon") : null));
+        if (erg.zweiteilig) vorschau.appendChild(h("p", { class: "klein namen-pruefen" },
+          "Bitte kurz prüfen: Steht der Vorname vorn? Wenn nicht, stelle oben die Reihenfolge um."));
+        if (erg.hinweis) vorschau.appendChild(h("p", { class: "klein muted" }, erg.hinweis));
+        vorschau.appendChild(h("ol", { class: "namenliste" }, erg.namen.map(function (n) {
+          var da = !!L.findeNachName(kl, n);
+          return h("li", { class: da ? "da" : "" }, n, da ? " (schon da)" : null);
+        })));
+      }
+      if (knopf) {
+        knopf.disabled = !neueNamen.length;
+        knopf.textContent = !neueNamen.length ? "Hinzufügen" : neueNamen.length === 1 ? "1 Namen hinzufügen" : neueNamen.length + " Namen hinzufügen";
+      }
+    }
+
+    feld.addEventListener("input", function () {
+      roh = feld.value; dateiName = ""; datei.value = "";
+      male();
+    });
+    datei.addEventListener("change", function () {
+      var f = datei.files && datei.files[0];
+      if (!f) return;
+      function geht_nicht(text) { datei.value = ""; LEG.dialog({ titel: "Diese Datei geht nicht", inhalt: text }); }
+      if (/\.(xlsx?|xlsm|ods|numbers|pdf|docx?|pages|zip)$/i.test(f.name)) {
+        geht_nicht("Diese Datei kann die Seite nicht lesen. Öffne sie, markiere die Namen, kopiere sie und füge sie hier ein. Das geht auch mit zwei Spalten.");
+        return;
+      }
+      if (f.size > 30 * 1024 * 1024) { geht_nicht("Die Datei ist sehr groß. Kopiere lieber nur die Namen und füge sie hier ein."); return; }
+      var zweiterVersuch = false;
+      var leser = new FileReader();
+      leser.onerror = function () { geht_nicht("Die Datei ließ sich nicht lesen."); };
+      leser.onload = function () {
+        var text = String(leser.result || "");
+        /* Ältere Tabellenprogramme speichern Umlaute anders. Dann noch einmal in der alten Kodierung lesen. */
+        if (!zweiterVersuch && text.indexOf("\uFFFD") >= 0) { zweiterVersuch = true; leser.readAsText(f, "windows-1252"); return; }
+        if (text.indexOf("\u0000") >= 0) { geht_nicht("Diese Datei kann die Seite nicht lesen. Kopiere die Namen und füge sie hier ein."); return; }
+        roh = text; dateiName = f.name; feld.value = "";
+        male();
+      };
+      leser.readAsText(f);
+    });
+
+    LEG.dialog({ titel: "Namen hinzufügen", breit: true,
+      inhalt: [
+        "Füge die Namensliste ein, zum Beispiel aus dem Notentool, dem Klassenbuch oder aus einer Tabelle. Die Seite erkennt die Namen von selbst, auch „Nachname, Vorname“ und zwei Spalten.",
+        h("label", { class: "f", for: "namenfeld" }, "Namensliste"),
+        feld,
+        h("label", { class: "f", for: "namendatei" }, "Oder eine Datei wählen (CSV, Text oder JSON)"),
+        datei, dateiInfo,
+        h("p", { class: "f-zeile" }, "So steht es in der Liste:"),
+        schalter,
+        vorschau,
+        h("p", { class: "klein muted" }, "Die Liste bleibt auf diesem Gerät. Gelesen werden nur die Namen, keine Fotos und keine anderen Angaben.")],
+      knoepfe: [{ text: "Abbrechen", wert: false }, { text: "Hinzufügen", wert: true, art: "haupt" }],
+      beimOeffnen: function (kasten) {
+        kasten.classList.add("fuss-fest");
+        var alle = kasten.querySelectorAll(".dlg-knoepfe button");
+        knopf = alle[alle.length - 1];
+        male();
+      } })
       .then(function (w) {
-        if (w !== true) return;
+        if (w !== true || !neueNamen.length) return;
         var n = 0;
-        feld.value.split(/\r?\n/).forEach(function (zeile) {
-          var name = zeile.replace(/[;,\t].*$/, "").replace(/\s+/g, " ").trim();
-          if (name.length < 2 || L.findeNachName(kl, name)) return;
+        neueNamen.forEach(function (name) {
+          if (L.findeNachName(kl, name)) return;
           L.neuePerson(kl, name);
           n++;
         });
@@ -234,7 +318,7 @@
     if (!kl.sus.length) {
       inhalt.appendChild(h("div", { class: "card creme" },
         h("h2", null, "Noch keine Namen"),
-        h("p", null, "Trage die Namen ein. Oder lies gleich Codes ein, dann werden die Personen von selbst angelegt."),
+        h("p", null, "Füge die Namensliste ein, zum Beispiel aus dem Notentool oder dem Klassenbuch. Oder lies gleich Codes ein, dann werden die Personen von selbst angelegt."),
         h("div", { class: "btns" }, h("button", { type: "button", class: "btn", onclick: function () { namenDialog(kl); } }, "Namen hinzufügen"))));
       return;
     }

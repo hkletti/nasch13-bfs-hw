@@ -14,6 +14,7 @@ Digitale Fassung des Materials „Lernentwicklungsgespräch BF“ (Kletti und Sc
 - Die Seiten haben keinen Server. Eine Sicherheitsregel in jeder Seite (Content-Security-Policy, `connect-src 'none'`) verbietet dem Browser jede Datenübertragung.
 - Die Schülerseite verschließt den Bogen mit dem öffentlichen Schlüssel der Lehrkraft („offenes Schloss“). Öffnen kann ihn nur, wer das Lehrkraft-Passwort kennt.
 - Die Daten der Lehrkraft liegen verschlüsselt im Browser ihres Geräts und in einer verschlüsselten Sicherungsdatei.
+- Namenslisten, zum Beispiel aus dem Notentool oder dem Klassenbuch, werden nur im Browser der Lehrkraft gelesen. Übernommen werden nur die Namen, keine Fotos und keine anderen Angaben.
 - Vorgelesen werden nur die festen Texte der Seite, mit der Stimme des Geräts.
 
 ## Technik in Kürze
@@ -22,4 +23,5 @@ Digitale Fassung des Materials „Lernentwicklungsgespräch BF“ (Kletti und Sc
 - Verschlüsselung: TweetNaCl (X25519, XSalsa20-Poly1305). Der Schlüssel entsteht aus dem Passwort (PBKDF2-HMAC-SHA-512, 300 000 Runden).
 - Inhalte (Aussagen, Beispiele, Karten, Ablauf) stehen in `assets/daten.js` und lassen sich dort ändern.
 - Einstellungen (öffentlicher Schlüssel, Klassen, IServ-Links) stehen in `assets/config.js`.
+- Die Erkennung von Namenslisten (eingefügter Text, CSV, JSON) steht in `assets/namen.js`.
 - Fremde Bausteine und ihre Lizenzen: `assets/vendor/LIZENZEN.txt`.

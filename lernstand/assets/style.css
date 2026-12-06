@@ -364,3 +364,16 @@ table.matrix td .l{color:var(--muted)}
   a{color:#000;text-decoration:none}
   .vgl,.aussage,.zielkarte,.balkenzeile,tr{break-inside:avoid}
 }
+
+/* Namen aus Liste oder Datei übernehmen */
+.f-zeile{font-weight:600;margin:.8rem 0 .3rem}
+input[type=file]{max-width:100%;font:inherit;font-size:.92rem}
+.namen-vorschau{margin:.8rem 0 .5rem}
+.namen-kopf{font-weight:700;margin:.2rem 0}
+.namen-kopf .muted{font-weight:400}
+.namen-pruefen{background:var(--sonne-hell);border:1px solid #e5c36a;border-radius:10px;padding:.45rem .65rem;margin:.35rem 0}
+.namenliste{list-style-position:inside;margin:.45rem 0 0;padding:.55rem .75rem;max-height:240px;overflow:auto;background:var(--bg);border-radius:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 18px}
+.namenliste li{overflow-wrap:anywhere}
+.namenliste li.da{color:var(--muted)}
+.dlg-kasten.fuss-fest{padding-bottom:0}
+.dlg-kasten.fuss-fest .dlg-knoepfe{position:sticky;bottom:0;background:#fff;padding:.7rem 0 18px;margin-top:.5rem;box-shadow:0 -1px 0 var(--line)}
