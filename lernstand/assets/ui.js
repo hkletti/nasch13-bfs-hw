@@ -107,9 +107,14 @@
     return t[2] + "." + t[1] + "." + t[0];
   };
   LEG.normName = function (s) {
-    return String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss")
-      .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    /* Für den Vergleich von Namen: Akzente, Groß- und Kleinschreibung und Satzzeichen zählen nicht.
+       Buchstaben aller Schriften bleiben erhalten. */
+    return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/ß/g, "ss").replace(/[ıİ]/g, "i").replace(/ø/g, "o").replace(/ł/g, "l").replace(/đ/g, "d")
+      .replace(/æ/g, "ae").replace(/œ/g, "oe")
+      .replace(/[\s\u00A0\-_.,;:'’‘`´"“”„*()\[\]\/\\]+/g, " ").trim();
   };
+
   LEG.woerter = function (s) {
     var m = String(s || "").trim().match(/[A-Za-zÄÖÜäöüß0-9]+/g);
     return m ? m.length : 0;
