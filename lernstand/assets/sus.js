@@ -11,8 +11,8 @@
 
   /* ---------- Zustand ---------- */
   function neu() {
-    return { v: 1, schritt: 0, name: "", klasse: "", a: LEG.leereAntworten(), s: [], z: [], t: "", nichts: false,
-             fertig: false, code: "", d: "", pk: "", start: 0, gewarnt: {} };
+    return { v: 1, schritt: 0, name: "", klasse: "", kw: false, a: LEG.leereAntworten(), s: [], z: [], t: "", nichts: false,
+             fertig: false, code: "", d: "", pk: "", start: 0, gewarnt: {} };   // kw: Klasse selbst angetippt
   }
   var Z = neu();
   try {
@@ -27,19 +27,27 @@
   /* ---------- Link der Lehrkraft lesen: #k=Schlüssel&c=Klasse&kl=Klasse1,Klasse2 ---------- */
   var par = {};
   window.location.hash.replace(/^#/, "").split("&").forEach(function (teil) {
-    var p = teil.split("=");
-    if (p[0]) par[p[0]] = decodeURIComponent(p.slice(1).join("=") || "");
+    var p = teil.replace(/^amp;/, "").split("=");   // „&amp;“ entsteht, wenn ein Link aus einem Text kopiert wurde
+    if (!p[0]) return;
+    try { par[p[0]] = decodeURIComponent(p.slice(1).join("=") || ""); } catch (e) { par[p[0]] = p.slice(1).join("="); }
   });
-  var pkText = par.k || CFG.schluessel || Z.pk || "";
-  var PK = K.pkAusText(pkText);
-  if (!PK && Z.pk) PK = K.pkAusText(Z.pk);
+  /* Schlüssel: zuerst der aus dem Link (#k=…), dann der fest eingebaute (config.js), dann der gemerkte.
+     Der erste gültige gilt. So geht die Seite auch ohne #k=… und auch dann, wenn ein Link beschädigt ist. */
+  var PK = null;
+  [par.k, CFG.schluessel, Z.pk].some(function (t) { PK = t ? K.pkAusText(t) : null; return !!PK; });
   if (PK && Z.pk && Z.pk !== K.pkText(PK) && Z.fertig) {
     Z.fertig = false; Z.code = ""; Z.schritt = S_UEBERSICHT; // anderer Schlüssel: neuer Code nötig
   }
   if (PK) Z.pk = K.pkText(PK);
   var KLASSEN = (par.kl ? par.kl.split(",") : (CFG.klassen || [])).map(function (s) { return s.trim(); }).filter(Boolean);
+  if (par.c) {
+    // gleiche Klasse, anders geschrieben (bf26hw-2)? Dann gilt die Schreibweise aus der Liste.
+    par.c = par.c.replace(/\s+/g, " ").trim().slice(0, 30);
+    KLASSEN.forEach(function (k) { if (k.toLowerCase() === par.c.toLowerCase()) par.c = k; });
+  }
   if (par.c && KLASSEN.indexOf(par.c) < 0) KLASSEN.unshift(par.c);
-  if (par.c && !Z.klasse) Z.klasse = par.c;
+  /* Klasse aus dem Link (#c=…) vorwählen. Hat die Person ihre Klasse selbst angetippt, bleibt ihre Wahl. */
+  if (par.c && !Z.fertig && (!Z.klasse || !Z.kw)) Z.klasse = par.c;
 
   /* ---------- Hilfen ---------- */
   function wert(i) { return LEG.wertBei(Z.a, i); }
@@ -72,14 +80,14 @@
       KLASSEN.forEach(function (k) {
         klassenZeile.appendChild(h("button", { type: "button", class: "btn " + (Z.klasse === k ? "" : "leise"), role: "radio",
           "aria-checked": Z.klasse === k ? "true" : "false",
-          onclick: function () { Z.klasse = k; merke(); maleKlassen(); } }, k));
+          onclick: function () { Z.klasse = k; Z.kw = true; merke(); maleKlassen(); } }, k));
       });
     }
     maleKlassen();
     var eingabeKlasse = null;
     if (!KLASSEN.length) {
       eingabeKlasse = h("input", { type: "text", maxlength: 20, value: Z.klasse, placeholder: "zum Beispiel BF26HW-1",
-        oninput: function () { Z.klasse = eingabeKlasse.value.trim(); merke(); } });
+        oninput: function () { Z.klasse = eingabeKlasse.value.trim(); Z.kw = !!Z.klasse; merke(); } });
     }
     var einleitung = [
       "Hier schätzt du dich selbst ein. Das ist die Grundlage für dein Lernentwicklungsgespräch.",
@@ -482,7 +490,9 @@
               if (!ja) return;
               var pk = Z.pk;
               try { window.localStorage.removeItem(SCHLUESSEL); } catch (e) { /* egal */ }
-              Z = neu(); Z.pk = pk; zeige(); nachOben();
+              Z = neu(); Z.pk = pk;
+              if (par.c) Z.klasse = par.c;
+              zeige(); nachOben();
               LEG.hinweis("Gelöscht.");
             });
         })),
@@ -505,6 +515,8 @@
   // Beim Öffnen immer mit dem Startbildschirm beginnen, damit Name und Klasse sichtbar sind
   Z.schritt = Z.fertig ? S_FERTIG : S_START;
   zeige();
+  // Wird in der offenen Seite ein anderer Link aufgerufen (#k=… oder #c=…), neu laden, damit er gilt
+  window.addEventListener("hashchange", function () { window.location.reload(); });
 
   // Für Tests
   LEG._sus = { zustand: function () { return Z; } };

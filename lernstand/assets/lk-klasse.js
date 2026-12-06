@@ -282,6 +282,8 @@
     var d = L.daten, kl = aktuelleKlasse();
     var fahne = LK.sicherungsFahne();
     if (fahne) inhalt.appendChild(fahne);
+    var andererSchluessel = LK.schluesselFahne();
+    if (andererSchluessel) inhalt.appendChild(andererSchluessel);
 
     if (!kl) {
       var vorschlaege = (CFG.klassen || []).map(function (n) {

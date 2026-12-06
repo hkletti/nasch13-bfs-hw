@@ -1,7 +1,7 @@
 /* Lernentwicklungsgespräch BF · Lehrkraft: Rahmen, Sperre, Sicherung, Hilfe */
 (function () {
   "use strict";
-  var LEG = window.LEG, h = LEG.h, L = LEG.lager, K = LEG.krypto;
+  var LEG = window.LEG, h = LEG.h, L = LEG.lager, K = LEG.krypto, CFG = window.LEG_CONFIG || {};
   var app = document.getElementById("app");
   var LK = (LEG.lk = { seiten: {} });
 
@@ -37,6 +37,23 @@
   };
 
   LK.kennung = function () { return K.kennungSchoen(L.keys.pk); };
+
+  /* Schlüssel, der fest in der Schülerseite steht (config.js). null = keiner eingebaut */
+  LK.sollPk = function () { return K.pkAusText(CFG.schluessel || ""); };
+  /* true = angemeldet mit einem anderen Schlüssel als dem der Schülerseite */
+  LK.andererSchluessel = function () {
+    var soll = LK.sollPk();
+    return !!(soll && L.keys && K.pkText(soll) !== K.pkText(L.keys.pk));
+  };
+  LK.schluesselFahne = function () {
+    if (!LK.andererSchluessel()) return null;
+    return h("div", { class: "card warn no-print", role: "alert" },
+      h("h2", null, "Dein Schlüssel passt nicht zur Schülerseite"),
+      h("p", null, "Die Schülerseite gehört zur Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(LK.sollPk())),
+        ". Du bist mit der Kennung ", h("b", { class: "kennung" }, LK.kennung()), " angemeldet."),
+      h("p", null, "Bögen, die über die Edumap ausgefüllt wurden, kannst du so nicht öffnen. Mit deinem eigenen Schüler-Link oder QR-Code von dieser Seite klappt es."),
+      h("p", { class: "klein" }, "Hast du auf diesem Gerät ein anderes Passwort gewählt als auf deinem ersten Gerät? Dann richte dieses Gerät neu ein: unter „Sicherung“ alles auf diesem Gerät löschen und danach dasselbe Passwort wie auf dem ersten Gerät eingeben. Einträge von diesem Gerät gehen dabei verloren."));
+  };
 
   /* Rahmen mit Kopf und Navigation */
   LK.rahmen = function (aktiv) {
@@ -104,16 +121,40 @@
       } else if (!p) { fehler("Gib dein Passwort ein."); return; }
       knopf.disabled = true;
       knopf.textContent = "Einen Moment …";
-      L.entsperren(p).then(function (erg) {
-        if (!erg.ok) { fehler("Das Passwort passt nicht zu den Daten auf diesem Gerät."); pw1.select(); return; }
-        if (neu) {
-          LEG.dialog({ titel: "Eingerichtet",
-            inhalt: [h("p", null, "Die Kennung deines Schlüssels ist ", h("b", { class: "kennung" }, LK.kennung()), "."),
-              "Richtest du später ein zweites Gerät ein, gib dort dasselbe Passwort ein. Dann steht dort dieselbe Kennung.",
-              "Merke dir das Passwort gut. Ohne Passwort kann niemand die Bögen öffnen."],
-            knoepfe: [{ text: "Weiter", wert: true, art: "haupt" }] }).then(function () { LK.zeige(); });
-        } else LK.zeige();
-      }).catch(function () { fehler("Das hat nicht geklappt. Lade die Seite neu und versuche es noch einmal."); });
+      var soll = LK.sollPk();
+      function oeffnen() {
+        return L.entsperren(p).then(function (erg) {
+          if (!erg.ok) { fehler("Das Passwort passt nicht zu den Daten auf diesem Gerät."); pw1.select(); return; }
+          if (neu) {
+            LEG.dialog({ titel: "Eingerichtet",
+              inhalt: [h("p", null, "Die Kennung deines Schlüssels ist ", h("b", { class: "kennung" }, LK.kennung()), "."),
+                soll && !LK.andererSchluessel() ? h("p", { class: "passt" }, LEG.icon("haken", 18), " Sie passt zur Schülerseite.") : null,
+                "Richtest du später ein zweites Gerät ein, gib dort dasselbe Passwort ein. Dann steht dort dieselbe Kennung.",
+                "Merke dir das Passwort gut. Ohne Passwort kann niemand die Bögen öffnen."],
+              knoepfe: [{ text: "Weiter", wert: true, art: "haupt" }] }).then(function () { LK.zeige(); });
+          } else LK.zeige();
+        });
+      }
+      /* Neues Gerät: Gehört das Passwort zum Schlüssel der Schülerseite? Erst prüfen, dann erst etwas speichern. */
+      function pruefenUndOeffnen() {
+        return K.ableiten(p).then(function (keys) {
+          if (K.pkText(keys.pk) === K.pkText(soll)) return oeffnen();
+          return LEG.dialog({ titel: "Anderes Passwort?",
+            inhalt: [h("p", null, "Die Schülerseite gehört zur Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(soll)),
+                ". Dieses Passwort ergibt die Kennung ", h("b", { class: "kennung" }, K.kennungSchoen(keys.pk)), "."),
+              "Mit diesem Passwort kannst du die Bögen aus der Edumap nicht öffnen.",
+              "Hast du schon auf einem anderen Gerät ein Passwort festgelegt? Dann gib hier genau dasselbe ein. Achte auf Groß- und Kleinschreibung und auf Leerzeichen."],
+            knoepfe: [{ text: "Trotzdem weiter", wert: true }, { text: "Noch einmal eingeben", wert: false, art: "haupt" }] })
+            .then(function (w) {
+              if (w === true) return oeffnen();
+              knopf.disabled = false;
+              knopf.textContent = "Passwort festlegen";
+              pw1.focus(); pw1.select();
+            });
+        });
+      }
+      (neu && soll && !L.hatDaten() ? pruefenUndOeffnen() : oeffnen())
+        .catch(function () { fehler("Das hat nicht geklappt. Lade die Seite neu und versuche es noch einmal."); });
     });
     if (neu) {
       form.appendChild(h("h1", null, "Lehrkraft-Passwort festlegen"));
@@ -222,6 +263,9 @@
     inhalt.appendChild(h("div", { class: "card" },
       h("h2", null, "Schlüssel"),
       h("p", null, "Kennung deines Schlüssels: ", h("span", { class: "kennung" }, LK.kennung())),
+      LK.sollPk() ? (LK.andererSchluessel()
+        ? h("p", { class: "meldung" }, "Die Schülerseite gehört zu einer anderen Kennung: " + K.kennungSchoen(LK.sollPk()) + ".")
+        : h("p", { class: "passt" }, LEG.icon("haken", 18), " Sie passt zur Schülerseite.")) : null,
       h("p", { class: "klein muted" }, "Die Kennung ist nicht geheim. Sie zeigt nur, ob zwei Geräte dasselbe Passwort nutzen. Das Passwort lässt sich nicht ändern, weil die Codes der Schülerinnen und Schüler zu diesem Schlüssel gehören."),
       h("div", { class: "btns" }, h("button", { type: "button", class: "btn gefahr", onclick: function () {
         LEG.frage("Alles auf diesem Gerät löschen?", "Alle Klassen, Bögen und Gespräche auf diesem Gerät werden gelöscht. Hast du eine Sicherung?", "Ja, alles löschen", "Abbrechen")

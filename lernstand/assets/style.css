@@ -58,6 +58,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--blau-hell);borde
 .zaehler{font-size:.8rem;color:var(--muted);text-align:right}
 .fehlt{border-color:var(--rot)!important;box-shadow:0 0 0 3px var(--rot-hell)}
 .meldung{color:var(--rot);font-weight:600;margin:.4rem 0}
+.passt{color:var(--gruen);font-weight:600;display:flex;align-items:center;gap:6px}
 .starter{display:flex;flex-wrap:wrap;gap:6px;margin:.35rem 0}
 .starter button{font:inherit;font-size:.86rem;border:1.5px dashed var(--line2);background:#fff;border-radius:99px;padding:.3rem .7rem;color:var(--ink);cursor:pointer}
 
