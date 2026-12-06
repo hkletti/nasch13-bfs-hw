@@ -126,12 +126,40 @@
     return PRAEFIX + K.kennung(pkEmpfaenger).slice(0, 4) + K.b32enc(out);
   };
 
-  /* Codes in beliebigem Text finden (auch mehrere, auch mit Namen davor) */
-  K.codesFinden = function (text) {
-    var t = String(text || "").toUpperCase();
-    var treffer = t.match(/LS1[A-Z2-7]{100,}/g) || [];
+  /* Länge des Codes, der am Anfang von c steht (c = „LS1“ + Kennzeichen der Lehrkraft + Buchstaben).
+     0 = dort lässt sich kein Bogen öffnen. Im Normalfall ist c genau ein Code.
+     Kleben hinten noch Buchstaben an (zum Beispiel ein Name), wird von kurz nach lang gesucht, wo der Code endet.
+     Das ist sicher: Ein Bogen lässt sich nur mit genau der richtigen Länge öffnen (Prüfsumme Poly1305). */
+  var MAX_BYTES = 3000;   // mehr kann ein Bogen nicht haben (Name 60, Klasse 30, Text 240 Zeichen)
+  function codeLaenge(c, keys) {
+    var roh = K.b32dec(c.slice(7, 7 + Math.ceil(MAX_BYTES * 8 / 5)));
+    if (roh.length < 56 + 16 + 2) return 0;
+    var k = nacl.box.before(roh.subarray(0, 32), keys.sk), nonce = roh.subarray(32, 56);
+    if (nacl.box.open.after(roh.subarray(56), nonce, k)) return 7 + Math.ceil(roh.length * 8 / 5);
+    for (var n = 56 + 16 + 2; n < roh.length; n++) {
+      if (nacl.box.open.after(roh.subarray(56, n), nonce, k)) return 7 + Math.ceil(n * 8 / 5);
+    }
+    return 0;
+  }
+
+  /* Codes in beliebigem Text finden (auch mehrere, auch mit Namen davor).
+     - Unsichtbare Zeichen (weiche Trennstriche, Leerzeichen ohne Breite) werden entfernt.
+     - Codes dürfen ohne Leerzeichen aneinanderhängen: Jedes „LS1“ beginnt einen neuen Code.
+       (Die 1 gehört nicht zum Alphabet der Codes, „LS1“ kann also nicht mitten in einem Code stehen.)
+     - Mit keys (Lehrkraft-Seite) werden Buchstaben abgeschnitten, die direkt hinter einem Code kleben.
+     Was sich nicht öffnen lässt, bleibt in der Liste und wird beim Einlesen als Fehler gemeldet. */
+  K.codesFinden = function (text, keys) {
+    var t = String(text || "").replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").toUpperCase();
+    var treffer = t.match(/LS1(?:(?!LS1)[A-Z2-7]){100,}/g) || [];
+    var fp = keys ? K.kennung(keys.pk).slice(0, 4) : "";
     var gesehen = {}, out = [];
-    treffer.forEach(function (c) { if (!gesehen[c]) { gesehen[c] = 1; out.push(c); } });
+    treffer.forEach(function (c) {
+      if (keys && c.substr(3, 4) === fp) {
+        var n = codeLaenge(c, keys);
+        if (n) c = c.slice(0, n);
+      }
+      if (!gesehen[c]) { gesehen[c] = 1; out.push(c); }
+    });
     return out;
   };
 
